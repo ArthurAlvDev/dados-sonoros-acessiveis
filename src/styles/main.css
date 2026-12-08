@@ -458,3 +458,7 @@ textarea#csv-input {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Antes eram atributos style, que a CSP (style-src 'self') bloqueava. */
+.actions-row--center { justify-content: center; }
+.chart-hit { cursor: pointer; }

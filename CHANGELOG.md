@@ -6,6 +6,7 @@ A versão publicada aparece no rodapé do site.
 ## V 1.002.008 — Claude (Projeto Claude, 008) — 2026-12-08
 
 - Botões de compartilhar antes do rodapé: WhatsApp, Telegram, X, Facebook, LinkedIn, e-mail e copiar link. No celular aparece "Instagram e outros apps…", que abre o menu do aparelho (o Instagram não tem link de compartilhar na web). Rótulos em PT/EN/ES conforme o idioma da página. Arquivos `src/js/olac-share.js` e `src/styles/olac-share.css`, sem script de terceiros (CSP igual).
+- Correção: a CSP (`style-src 'self'`) bloqueava 7 atributos `style` do próprio app. Os pontos e barras do gráfico perdiam o cursor de clique e os botões de exemplo da tela vazia não ficavam centralizados. Agora são classes no CSS (`chart-hit`, `actions-row--center`). Zero violações de CSP no console.
 - `AGENTES.md`: linhas dos códigos 007 e 008.
 
 ## V 1.001.002 — Claude (Sincronia OlacDev, 002) — 2026-12-07

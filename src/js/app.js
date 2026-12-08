@@ -388,7 +388,7 @@
           fill: 'url(#' + it.patternId + ')',
           stroke: it.isActive ? 'var(--chart-active)' : 'var(--chart-series-1)',
           'stroke-width': it.isActive ? '3' : '1.5',
-          style: 'cursor:pointer;'
+          class: 'chart-hit'
         });
         bar.addEventListener('click', function () {
           selectPoint(idx, true);
@@ -413,7 +413,7 @@
           fill: it.isActive ? 'var(--chart-active)' : 'var(--chart-series-1)',
           stroke: 'var(--bg-surface)',
           'stroke-width': '2.5',
-          style: 'cursor:pointer;'
+          class: 'chart-hit'
         });
         dot.addEventListener('click', function () {
           selectPoint(idx, true);
