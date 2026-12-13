@@ -16,7 +16,7 @@
   const STORAGE_WARNING = 'Armazenamento local indisponível; alterações valem apenas nesta aba.';
 
   const VALID_CHARTS = new Set(['bar', 'line']);
-  const VALID_THEMES = new Set(['default', 'high-contrast']);
+  const VALID_THEMES = new Set(['auto', 'default', 'dark', 'high-contrast']);
   const VALID_SCALES = new Set(['linear', 'log']);
   const VALID_RATES = new Set([0.75, 1, 1.5, 2]);
 
@@ -26,7 +26,7 @@
       version: 1,
       title: sample.title,
       chartType: sample.chartType,
-      theme: 'default',
+      theme: 'auto',
       audioScale: 'linear',
       playbackRate: 1,
       rows: sample.rows

@@ -35,7 +35,9 @@
   const audioEngine = sonifierMod.createAudioEngine();
 
   const els = {
+    btnThemeAuto: document.getElementById('btn-theme-auto'),
     btnThemeDefault: document.getElementById('btn-theme-default'),
+    btnThemeDark: document.getElementById('btn-theme-dark'),
     btnThemeHc: document.getElementById('btn-theme-hc'),
     sampleSelect: document.getElementById('sample-select'),
     storageWarning: document.getElementById('storage-warning'),
@@ -98,10 +100,27 @@
     renderAll();
   }
 
+  // Tema: automático (segue o aparelho), claro, escuro ou alto contraste.
+  const darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function resolvedTheme(theme) {
+    if (theme === 'high-contrast') return 'alto-contraste';
+    if (theme === 'dark') return 'escuro';
+    if (theme === 'default') return 'claro';
+    return darkQuery && darkQuery.matches ? 'escuro' : 'claro';
+  }
+  if (darkQuery && darkQuery.addEventListener) {
+    darkQuery.addEventListener('change', function () {
+      if (appState.theme === 'auto') applyThemeAndControls();
+    });
+  }
+
   function applyThemeAndControls() {
-    const isHc = appState.theme === 'high-contrast';
-    document.documentElement.setAttribute('data-theme', isHc ? 'alto-contraste' : 'claro');
-    els.btnThemeDefault.setAttribute('aria-pressed', isHc ? 'false' : 'true');
+    const theme = appState.theme || 'auto';
+    const isHc = theme === 'high-contrast';
+    document.documentElement.setAttribute('data-theme', resolvedTheme(theme));
+    els.btnThemeAuto.setAttribute('aria-pressed', theme === 'auto' ? 'true' : 'false');
+    els.btnThemeDefault.setAttribute('aria-pressed', theme === 'default' ? 'true' : 'false');
+    els.btnThemeDark.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
     els.btnThemeHc.setAttribute('aria-pressed', isHc ? 'true' : 'false');
 
     els.btnChartBar.setAttribute('aria-pressed', appState.chartType === 'bar' ? 'true' : 'false');
@@ -571,8 +590,18 @@
   }
 
   function bindEvents() {
+    els.btnThemeAuto.addEventListener('click', function () {
+      appState.theme = 'auto';
+      saveAndSync();
+    });
+
     els.btnThemeDefault.addEventListener('click', function () {
       appState.theme = 'default';
+      saveAndSync();
+    });
+
+    els.btnThemeDark.addEventListener('click', function () {
+      appState.theme = 'dark';
       saveAndSync();
     });
 
