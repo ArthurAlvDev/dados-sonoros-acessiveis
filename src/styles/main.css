@@ -427,6 +427,12 @@ textarea#csv-input {
   text-align: center;
 }
 
+/* Links de texto na cor de destaque do tema: o azul padrão do navegador some no fundo escuro. */
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
 .app-footer {
   margin-top: 1.5rem;
   text-align: center;
