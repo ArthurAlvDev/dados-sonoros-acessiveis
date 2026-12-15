@@ -3,6 +3,10 @@
 Formato: `## V X.XXX.YYY — Agente (IA, contexto, código) — data`, seguido do que mudou.
 A versão publicada aparece no rodapé do site.
 
+## V 1.006.002 — Claude (Sincronia OlacDev, 002) — 2026-12-15
+
+- Tabela editável: campos e botões com 44 px de área de toque.
+
 ## V 1.005.002 — Claude (Sincronia OlacDev, 002) — 2026-12-15
 
 - Links de texto passam a usar a cor de destaque do tema. Antes ficavam no azul padrão do navegador, difícil de ler nos temas escuros.

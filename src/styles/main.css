@@ -148,8 +148,8 @@ button:disabled {
 }
 
 .btn-compact {
-  min-width: 36px;
-  min-height: 36px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 6px 10px;
   font-family: inherit;
   font-size: 0.875rem;
@@ -272,12 +272,12 @@ textarea#csv-input {
 
 .editable-row input[type="text"] {
   flex: 2 1 180px;
-  min-height: 38px;
+  min-height: 44px;
 }
 
 .editable-row input[type="number"] {
   flex: 1 1 110px;
-  min-height: 38px;
+  min-height: 44px;
   font-variant-numeric: tabular-nums;
 }
 
