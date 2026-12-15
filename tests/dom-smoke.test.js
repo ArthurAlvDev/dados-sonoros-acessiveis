@@ -72,6 +72,8 @@ test('JS files and HTML contain zero unsafe HTML/eval sinks and zero external ru
     const withoutSvgXmlns = content
       .replace(/http:\/\/www\.w3\.org\/2000\/svg/g, '')
       .replace(/https:\/\/dados\.olacdev\.com\//g, '')
+      // Links de navegação do rodapé para os outros sites do OlacDev: só <a href>, nada é carregado pela página.
+      .replace(/<a href="https:\/\/(?:ortofluent\.com|(?:podcastarchive|gamehub|cognireflex)\.olacdev\.com)\/[^"]*"/g, '')
       .replace(/https:\/\/olacdev\.com\//g, '');
     assert.equal(
       /https?:\/\//i.test(withoutSvgXmlns),
