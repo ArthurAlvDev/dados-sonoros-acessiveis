@@ -3,6 +3,10 @@
 Formato: `## V X.XXX.YYY — Agente (IA, contexto, código) — data`, seguido do que mudou.
 A versão publicada aparece no rodapé do site.
 
+## V 1.007.001 — Claude (Sincronia Ortofluent, 001) — 2026-12-16
+
+- Banner com as redes sociais do OlacDev, pedindo para seguir, salvar nos favoritos e voltar todo dia. Fica depois da ferramenta, acompanha os temas do site e tem botão de fechar (some por 30 dias).
+
 ## V 1.006.002 — Claude (Sincronia OlacDev, 002) — 2026-12-15
 
 - Tabela editável: campos e botões com 44 px de área de toque.
